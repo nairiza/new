@@ -1,0 +1,2 @@
+C:\Users\ninne\Documents\ALLC#VS\fortnite\twitch\obj\Debug\twitch.csproj.AssemblyReference.cache
+C:\Users\ninne\Documents\ALLC#VS\fortnite\twitch\obj\Debug\twitch.csproj.CoreCompileInputs.cache

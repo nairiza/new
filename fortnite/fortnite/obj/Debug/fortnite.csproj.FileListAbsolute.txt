@@ -1,0 +1,7 @@
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\bin\Debug\fortnite.exe.config
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\bin\Debug\fortnite.exe
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\bin\Debug\fortnite.pdb
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\obj\Debug\fortnite.csproj.AssemblyReference.cache
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\obj\Debug\fortnite.csproj.CoreCompileInputs.cache
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\obj\Debug\fortnite.exe
+C:\Users\ninne\Documents\ALLC#VS\fortnite\fortnite\obj\Debug\fortnite.pdb
