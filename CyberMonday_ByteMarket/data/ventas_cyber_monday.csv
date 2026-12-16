@@ -1,0 +1,20 @@
+pedido,fecha,producto,categoria,unidades,precio_unitario,descuento_pct
+CM001,2026-11-30,Teclado Mecánico K87,Periféricos,2,240,15
+CM002,2026-11-30,Mouse G Pro X,Periféricos,3,180,10
+CM003,2026-11-30,Headset Cloud III,Audio,1,320,12
+CM004,2026-11-30,Micrófono USB Wave,Audio,2,290,10
+CM005,2026-11-30,Monitor 27 QHD,Monitores,1,1250,8
+CM006,2026-11-30,Monitor 24 FHD,Monitores,2,780,10
+CM007,2026-11-30,Webcam Stream 4K,Streaming,2,410,10
+CM008,2026-11-30,Capturadora HD60,Streaming,1,690,5
+CM009,2026-11-30,Teclado Mecánico K87,Periféricos,1,240,20
+CM010,2026-11-30,Mouse G Pro X,Periféricos,2,180,10
+CM011,2026-11-30,Headset Cloud III,Audio,2,320,12
+CM012,2026-11-30,Micrófono USB Wave,Audio,1,290,15
+CM013,2026-11-30,Monitor 27 QHD,Monitores,2,1250,10
+CM014,2026-11-30,Monitor 24 FHD,Monitores,1,780,8
+CM015,2026-11-30,Webcam Stream 4K,Streaming,1,410,5
+CM016,2026-11-30,Capturadora HD60,Streaming,2,690,10
+CM017,2026-11-30,Teclado Mecánico K87,Periféricos,2,240,10
+CM018,2026-11-30,Monitor 27 QHD,Monitores,1,1250,5
+CM019,2026-11-30,Webcam Stream 4K,Streaming,2,410,8
