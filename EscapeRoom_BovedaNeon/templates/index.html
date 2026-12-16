@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room: Boveda Neon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <main class="tarjeta-central">
+        {% if resultados %}
+            <header class="encabezado">
+                <h1>Escape Room: Boveda Neon</h1>
+                {% if resultados.exito %}
+                    <div class="estado-badge estado-exito">
+                        BOVEDA ABIERTA - Sobraron {{ resultados.diferencia }} min
+                    </div>
+                {% else %}
+                    <div class="estado-badge estado-fallo">
+                        TIEMPO AGOTADO - Excedido por {{ resultados.diferencia }} min
+                    </div>
+                {% endif %}
+            </header>
+
+            <section class="bloque-resultado">
+                <h2>1. Tiempo Total (Sumatoria)</h2>
+                <p class="descripcion">Minutos acumulados en las 4 salas:</p>
+                <div class="numero-grande">{{ resultados.tiempo_total }} min</div>
+                <p class="detalle">Limite permitido: {{ resultados.tiempo_limite }} min</p>
+            </section>
+
+            <section class="bloque-resultado">
+                <h2>2. Pistas Bonus (Conteo)</h2>
+                <p class="descripcion">Salas superadas dentro de la meta de velocidad:</p>
+                <div class="numero-grande">{{ resultados.pistas_bonus }}</div>
+                <p class="detalle">Meta rapida: {{ resultados.meta_rapida }} min o menos por sala</p>
+            </section>
+
+            <section class="bloque-resultado">
+                <h2>3. Claves del Panel (Potencia)</h2>
+                <p class="descripcion">Combinaciones posibles de interruptores (ON / OFF):</p>
+                <div class="numero-grande">{{ resultados.claves_panel }}</div>
+                <p class="detalle">Base: 2 estados | Interruptores: {{ resultados.interruptores }}</p>
+            </section>
+
+            <section class="bloque-resultado">
+                <h2>4. Orden de Llaves Maestras (Factorial)</h2>
+                <p class="descripcion">Permutaciones posibles para abrir la cerradura:</p>
+                <div class="numero-grande">{{ resultados.ordenes_llaves }}</div>
+                <p class="detalle">Llaves maestras: {{ resultados.llaves }}</p>
+            </section>
+
+            <div class="caja-reglas oculto" id="panelReglas">
+                <p><strong>Sumatoria:</strong> Caso base indice == 4 retorna 0 | suma minutos[i] + siguiente</p>
+                <p><strong>Conteo:</strong> Caso base indice == 4 retorna 0 | suma 1 si tiempo &lt;= meta</p>
+                <p><strong>Potencia:</strong> Caso base exponente == 0 retorna 1 | 2 * potencia(2, exp - 1)</p>
+                <p><strong>Factorial:</strong> Caso base n &lt;= 1 retorna 1 | n * factorial(n - 1)</p>
+            </div>
+
+            <div class="acciones-finales">
+                <button type="button" class="btn-secundario" id="btnToggleReglas">
+                    Ver reglas recursivas
+                </button>
+                <a href="{{ url_for('inicio') }}" class="enlace-volver">
+                    Nueva simulacion
+                </a>
+            </div>
+        {% else %}
+            <header class="encabezado">
+                <h1>Escape Room: Boveda Neon</h1>
+                <p class="subtitulo">Registra los datos del desafio para calcular los 4 resultados recursivos</p>
+            </header>
+
+            {% if error %}
+            <div class="alerta-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('inicio') }}">
+                <div class="campo">
+                    <label for="tiempo_limite">Tiempo limite del escape (1 a 180 min)</label>
+                    <input type="number" id="tiempo_limite" name="tiempo_limite" min="1" max="180" value="{{ valores.tiempo_limite }}" required>
+                </div>
+
+                <p class="etiqueta-grupo">1. Sumatoria - Minutos en cada sala (1 a 60)</p>
+                <div class="grid-dos">
+                    {% for nombre_sala in salas %}
+                    <div class="campo">
+                        <label for="sala_{{ loop.index }}">Sala {{ loop.index }}: {{ nombre_sala }}</label>
+                        <input
+                            type="number"
+                            id="sala_{{ loop.index }}"
+                            name="sala_{{ loop.index }}"
+                            min="1"
+                            max="60"
+                            value="{{ valores['sala_' ~ loop.index] }}"
+                            required
+                        >
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="campo">
+                    <label for="meta_rapida">2. Conteo - Meta de sala rapida para pista bonus (min)</label>
+                    <input type="number" id="meta_rapida" name="meta_rapida" min="1" max="60" value="{{ valores.meta_rapida }}" required>
+                </div>
+
+                <div class="grid-dos">
+                    <div class="campo">
+                        <label for="interruptores">3. Potencia - Interruptores (1 a 10)</label>
+                        <input type="number" id="interruptores" name="interruptores" min="1" max="10" value="{{ valores.interruptores }}" required>
+                    </div>
+                    <div class="campo">
+                        <label for="llaves">4. Factorial - Llaves (1 a 12)</label>
+                        <input type="number" id="llaves" name="llaves" min="1" max="12" value="{{ valores.llaves }}" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-principal">Evaluar Escape</button>
+            </form>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
