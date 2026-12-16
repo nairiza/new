@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioGen Lab - Secuencias ADN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <main class="tarjeta-central">
+        <header class="encabezado">
+            <div>
+                <h1>BioGen Lab: Secuencias ADN</h1>
+                <p class="subtitulo">Deteccion recursiva de muestras palindromicas para enzimas de restriccion</p>
+            </div>
+            <div class="contador-caja">
+                <span class="contador-etiqueta">Aptas disponibles</span>
+                <span class="contador-numero">{{ restantes }}</span>
+            </div>
+        </header>
+
+        {% if resultado %}
+        <section class="banner {% if resultado.autorizado %}banner-ok{% else %}banner-error{% endif %}">
+            <h2>{{ resultado.titulo }}</h2>
+            <p>{{ resultado.detalle }}</p>
+            <span class="meta-banner">
+                Muestra: <strong>{{ resultado.muestra }}</strong>
+                {% if resultado.posicion != -1 %}
+                    | Indice en arreglo: <strong>{{ resultado.posicion }}</strong>
+                {% endif %}
+            </span>
+        </section>
+        {% endif %}
+
+        <section class="bloque-form">
+            <form method="POST" action="{{ url_for('inicio') }}" class="fila-form">
+                <input
+                    type="text"
+                    id="secuencia"
+                    name="secuencia"
+                    placeholder="Ingresa secuencia (ej: acgca, gctatcg, ata)"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="btn-validar">Analizar</button>
+            </form>
+            <p class="tip-click">Tip: puedes hacer clic en cualquier secuencia de la tabla para llenarla rapido.</p>
+        </section>
+
+        <section class="bloque-tabla">
+            <h2>Muestras registradas en el laboratorio</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Secuencia ADN</th>
+                        <th>Bases</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in registros %}
+                    <tr>
+                        <td>{{ item.indice }}</td>
+                        <td>
+                            <button type="button" class="btn-muestra" data-secuencia="{{ item.secuencia }}">
+                                {{ item.secuencia }}
+                            </button>
+                        </td>
+                        <td>{{ item.longitud }} bases</td>
+                        <td>
+                            {% if item.consumida %}
+                                <span class="tag tag-consumida">Consumida</span>
+                            {% else %}
+                                <span class="tag tag-disponible">Disponible</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <div class="caja-reglas oculto" id="panelReglas">
+            <p><strong>1. Busqueda lineal:</strong> <code>buscar_secuencia(secuencias, buscada, i)</code> avanza con <code>i + 1</code> y retorna <code>-1</code> si llega al final.</p>
+            <p><strong>2. Cadenas (Palindromo):</strong> <code>es_palindromica(cadena, izq, der)</code> compara extremos y se acerca al centro con <code>izq + 1, der - 1</code>.</p>
+            <p><strong>3. Arreglos (Conteo):</strong> <code>contar_validas_disponibles(secuencias, consumidas, i)</code> suma <code>1</code> solo si esta disponible, tiene <code>&gt;= 5</code> bases y es simetrica.</p>
+        </div>
+
+        <footer class="acciones-finales">
+            <button type="button" class="btn-secundario" id="btnToggleReglas">
+                Ver funciones recursivas
+            </button>
+
+            <form method="POST" action="{{ url_for('reiniciar') }}">
+                <button type="submit" class="btn-reiniciar">Reiniciar muestras</button>
+            </form>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
