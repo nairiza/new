@@ -1,0 +1,5 @@
+ID,Nombre,Telefono
+1,Ana,999123456
+2,Luis,998456789
+3,Carla Mendoza,987654321
+4,Diego Tasilla,976543210
