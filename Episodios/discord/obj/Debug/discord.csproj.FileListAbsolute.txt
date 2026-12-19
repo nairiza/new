@@ -1,0 +1,7 @@
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\bin\Debug\discord.exe.config
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\bin\Debug\discord.exe
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\bin\Debug\discord.pdb
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\obj\Debug\discord.csproj.AssemblyReference.cache
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\obj\Debug\discord.csproj.CoreCompileInputs.cache
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\obj\Debug\discord.exe
+C:\Users\ninne\Documents\ALLC#VS\Episodios\discord\obj\Debug\discord.pdb

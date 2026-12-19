@@ -1,0 +1,8 @@
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\bin\Debug\Episodios.exe.config
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\bin\Debug\Episodios.exe
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\bin\Debug\Episodios.pdb
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\obj\Debug\Episodios.csproj.AssemblyReference.cache
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\obj\Debug\Episodios.csproj.CoreCompileInputs.cache
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\obj\Debug\Episodios.exe
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\obj\Debug\Episodios.pdb
+C:\Users\ninne\Documents\ALLC#VS\Episodios\Episodios\obj\Debug\Episodios.exe.config
